@@ -34,6 +34,14 @@ A config maps app names to file types:
 }
 ```
 
+### Let an LLM do it
+
+A coding agent that can run PowerShell on your PC, such as Claude Code, can do all of this for you. Point it at this repo and say what you want, for example:
+
+> Use this script to open all my video and music files in PotPlayer and all code files in VS Code. Show me the plan with `-WhatIf` first.
+
+It can look up the exact app names, write the config, run the script and check the result. Review the plan before you let it apply anything.
+
 ## How it works
 
 For each file type, the script:
@@ -53,6 +61,23 @@ Before the first change, the previous defaults are saved to a CSV file in Docume
 - Web links (`http`, `https`) are not supported. `.pdf` and `.html` are untested.
 - It can only choose apps that the Windows picker lists, and cannot clear a default.
 - If the picker shows one name and Windows reports another for the same app, the check fails even though the change was made.
+
+## Contributing
+
+Contributions are welcome, and so are plain test reports. This has only been tested on one English PC, so results from other systems help most:
+
+- other Windows 11 editions and builds
+- **other display languages**
+- PowerShell 7
+- `.pdf`, `.html` and other types listed as untested above
+
+Please [open an issue](https://github.com/NicoOhler/win-default-apps/issues) whether it worked or not, and include:
+
+- your Windows edition and build (run `winver`) and display language
+- the command you ran and its full output
+- the names shown by `-ListApps` for the file type, if an app was not found
+
+Pull requests are welcome too. Please say which Windows build and language you tested on.
 
 ## License
 
